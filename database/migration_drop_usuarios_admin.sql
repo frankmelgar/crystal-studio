@@ -1,0 +1,22 @@
+-- MIGRACIÓN OPCIONAL — NO SE HA EJECUTADO AUTOMÁTICAMENTE.
+--
+-- Contexto: el proyecto tenía dos sistemas de login de administrador en
+-- paralelo. Nos quedamos con el que usa config/admin.php (usuario + hash
+-- en un archivo PHP), que es el que ya usaba el panel completo
+-- (admin/reservas.php). El otro sistema, basado en esta tabla
+-- `usuarios_admin` y en database/create_admin.php, ha sido retirado del
+-- código porque no era seguro (contraseña por defecto débil y sin CSRF)
+-- y en la práctica dejaba el panel bueno inaccesible.
+--
+-- La tabla `usuarios_admin` ya NO es usada por ningún archivo PHP del
+-- proyecto. Puedes eliminarla si quieres, pero no es obligatorio: dejarla
+-- no supone ningún riesgo de seguridad porque no se expone en ningún
+-- endpoint. Revisa antes de ejecutar que no la uses para nada propio.
+--
+-- Para aplicarla (opcional):
+--   mysql -u tu_usuario -p crystal-studio < database/migration_drop_usuarios_admin.sql
+--
+-- Para deshacerla, tendrías que volver a crear la tabla con la definición
+-- original (ver el histórico de database/schema.sql).
+
+DROP TABLE IF EXISTS usuarios_admin;

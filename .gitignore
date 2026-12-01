@@ -1,0 +1,20 @@
+# Credenciales locales (usa config/database.local.example.php como plantilla)
+config/database.local.php
+
+# Backups, dumps y logs que nunca deben ir en el repositorio
+*.sql.bak
+*.backup
+*.old
+*.log
+
+# Sistema operativo / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Acceso privado del administrador
+config/admin.local.php
+*.local.php
+.env
+.env.*

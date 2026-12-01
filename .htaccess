@@ -1,0 +1,26 @@
+Options -Indexes
+Options +FollowSymLinks
+
+# Cabeceras de seguridad razonables. La CSP es intencionadamente conservadora
+# (no usa 'unsafe-inline' porque el proyecto no usa CSS/JS inline) y solo
+# permite lo que el sitio realmente necesita: fuentes de Google Fonts y los
+# assets propios del dominio.
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+</IfModule>
+
+# Bloquea archivos que nunca deberían quedar accesibles desde el navegador
+# aunque terminen subidos por error a producción (backups, dumps, logs...).
+<FilesMatch "\.(sql|bak|backup|old|log|ini|env|sh)$">
+    Require all denied
+</FilesMatch>
+
+# Bloquea archivos ocultos (.git, .env, etc.), salvo el propio .htaccess que
+# Apache gestiona internamente antes de aplicar esta regla.
+<FilesMatch "^\.(?!htaccess$)">
+    Require all denied
+</FilesMatch>
