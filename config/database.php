@@ -34,9 +34,10 @@ function database(): PDO
     $name = $overrides['name'] ?? (getenv('DB_NAME') ?: DB_NAME_DEFAULT);
     $user = $overrides['user'] ?? (getenv('DB_USER') ?: DB_USER_DEFAULT);
     $password = $overrides['password'] ?? (getenv('DB_PASSWORD') ?: DB_PASSWORD_DEFAULT);
+    $port = (int) ($overrides['port'] ?? (getenv('DB_PORT') ?: 3306));
 
     $connection = new PDO(
-        'mysql:host=' . $host . ';dbname=' . $name . ';charset=utf8mb4',
+        'mysql:host=' . $host . ';port=' . $port . ';dbname=' . $name . ';charset=utf8mb4',
         $user,
         $password,
         [

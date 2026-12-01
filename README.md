@@ -15,7 +15,15 @@ Proyecto de Frank Melgar · FMdevs, desarrollado con PHP, PDO y MySQL. Incluye u
 - Panel administrativo con acceso por contraseña y protección CSRF.
 - Enlace a WhatsApp como parte del recorrido de reserva; no utiliza una API de envío automático.
 
-## Tecnologías
+## Capturas reales
+
+![Web pública de Crystal Studio](docs/screenshots/inicio.jpg)
+![Formulario de reservas](docs/screenshots/reservar.jpg)
+![Panel de administración con reservas ficticias](docs/screenshots/administracion.jpg)
+
+Las capturas del panel utilizan nombres y teléfonos ficticios, creados en una instalación de demostración separada.
+
+## Stack
 
 PHP · PDO · MySQL/MariaDB · JavaScript · HTML · CSS
 
